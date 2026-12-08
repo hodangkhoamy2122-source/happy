@@ -1,0 +1,402 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Happy Birthday Ba ❤️</title>
+
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        min-height: 100vh;
+        overflow-x: hidden;
+        font-family: "Segoe UI", sans-serif;
+        background: radial-gradient(circle at 50% 40%, #57365f, #21152e 75%);
+        color: white;
+        text-align: center;
+      }
+
+      /* Ánh sáng nền */
+      body::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        background:
+          radial-gradient(circle at 20% 20%, #ff83bd55, transparent 30%),
+          radial-gradient(circle at 80% 70%, #ffc45a44, transparent 35%);
+        pointer-events: none;
+      }
+
+      .container {
+        position: relative;
+        z-index: 2;
+        padding: 35px 15px 60px;
+      }
+
+      h1 {
+        color: #ffb7d5;
+        font-size: clamp(28px, 6vw, 48px);
+        text-shadow: 0 0 20px #ff5baf;
+        animation: glow 2s infinite alternate;
+      }
+
+      @keyframes glow {
+        to {
+          text-shadow: 0 0 35px #ff9bc9;
+        }
+      }
+
+      .subtitle {
+        color: #ffe3b1;
+        margin: 12px;
+        font-size: 17px;
+      }
+
+      /* Bóng bay */
+      .balloon {
+        position: fixed;
+        bottom: -150px;
+        font-size: 55px;
+        animation: fly 12s linear infinite;
+        z-index: 1;
+        pointer-events: none;
+      }
+
+      @keyframes fly {
+        to {
+          transform: translateY(-120vh) rotate(20deg);
+        }
+      }
+
+      /* Bánh kem */
+      .cake-area {
+        margin: 35px auto 20px;
+        position: relative;
+        width: 280px;
+        height: 270px;
+      }
+
+      .candle {
+        position: absolute;
+        top: 12px;
+        left: 50%;
+        transform: translateX(-50%);
+        font-size: 42px;
+        animation: flicker 0.8s infinite alternate;
+      }
+
+      @keyframes flicker {
+        to {
+          transform: translateX(-50%) scale(1.12);
+        }
+      }
+
+      .cake {
+        position: absolute;
+        top: 105px;
+        left: 50%;
+        transform: translateX(-50%);
+        font-size: 150px;
+        filter: drop-shadow(0 0 20px #ff9bc9);
+        animation: bounce 2s infinite;
+      }
+
+      @keyframes bounce {
+        50% {
+          transform: translateX(-50%) translateY(-8px);
+        }
+      }
+
+      .cake-text {
+        position: absolute;
+        top: 220px;
+        width: 100%;
+        color: #ffd6e8;
+        font-size: 16px;
+      }
+
+      /* Thiệp */
+      .envelope-area {
+        margin: 25px auto;
+        width: min(340px, 90vw);
+        height: 230px;
+        position: relative;
+        perspective: 1000px;
+        cursor: pointer;
+      }
+
+      .envelope {
+        position: absolute;
+        bottom: 0;
+        width: 100%;
+        height: 170px;
+        background: #f38db8;
+        border-radius: 8px;
+        z-index: 2;
+      }
+
+      .envelope::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: #ffc3d9;
+        clip-path: polygon(0 0, 50% 65%, 100% 0);
+      }
+
+      .flap {
+        position: absolute;
+        top: 60px;
+        width: 0;
+        height: 0;
+        border-left: 170px solid transparent;
+        border-right: 170px solid transparent;
+        border-top: 110px solid #e9689c;
+        transform-origin: top;
+        transition: transform 1s;
+        z-index: 5;
+      }
+
+      .letter {
+        position: absolute;
+        width: 90%;
+        height: 180px;
+        left: 5%;
+        bottom: 5px;
+        background: #fff7ed;
+        color: #a34c72;
+        border-radius: 12px;
+        padding: 18px;
+        overflow: hidden;
+        transition: all 1.3s ease;
+        z-index: 1;
+      }
+
+      .letter h2 {
+        color: #e15c93;
+        font-size: 20px;
+        margin-bottom: 12px;
+      }
+
+      .letter p {
+        line-height: 1.8;
+        font-size: 14px;
+      }
+
+      .seal {
+        position: absolute;
+        z-index: 6;
+        top: 125px;
+        left: 50%;
+        transform: translateX(-50%);
+        font-size: 35px;
+        transition: opacity 0.4s;
+      }
+
+      .open .flap {
+        transform: rotateX(180deg);
+        z-index: 0;
+      }
+
+      .open .seal {
+        opacity: 0;
+      }
+
+      .open .letter {
+        height: 340px;
+        bottom: 100px;
+        overflow-y: auto;
+        z-index: 4;
+        box-shadow: 0 0 25px #ffb1d5;
+      }
+
+      .open .envelope {
+        z-index: 2;
+      }
+
+      .hint {
+        color: #ffe2b3;
+        margin: 15px;
+        animation: blink 1.5s infinite;
+      }
+
+      @keyframes blink {
+        50% {
+          opacity: 0.4;
+        }
+      }
+
+      button {
+        padding: 13px 28px;
+        border: none;
+        border-radius: 30px;
+        background: linear-gradient(45deg, #f16da6, #ffbd75);
+        color: white;
+        font-size: 16px;
+        cursor: pointer;
+        box-shadow: 0 0 20px #ff9bc9;
+        margin-top: 15px;
+      }
+
+      button:hover {
+        transform: scale(1.08);
+      }
+
+      #surprise {
+        display: none;
+        color: #ffd1e5;
+        font-size: 23px;
+        margin: 25px;
+        animation: glow 1s infinite alternate;
+      }
+
+      /* Sao lấp lánh */
+      .star {
+        position: fixed;
+        color: #ffe4a7;
+        animation: sparkle 2s infinite alternate;
+        pointer-events: none;
+      }
+
+      @keyframes sparkle {
+        from {
+          opacity: 0.2;
+          transform: scale(0.6);
+        }
+        to {
+          opacity: 1;
+          transform: scale(1.3);
+        }
+      }
+
+      .footer {
+        margin-top: 35px;
+        color: #ffc6df;
+        font-size: 14px;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="container">
+      <h1>🎉 HAPPY BIRTHDAY BA 🎉</h1>
+
+      <p class="subtitle">Một ngày đặc biệt dành cho người đặc biệt ❤️</p>
+
+      <div class="cake-area">
+        <div class="candle">🕯️</div>
+        <div class="cake">🎂</div>
+        <div class="cake-text">Chúc mừng sinh nhật ba! 💗</div>
+      </div>
+
+      <div style="font-size: 30px">🎁 🌹 ✨ 🎈</div>
+
+      <h2 style="color: #ffb9d5; margin-top: 30px">
+        Một món quà nhỏ dành tặng ba
+      </h2>
+
+      <div class="envelope-area" id="scene" onclick="openLetter()">
+        <div class="letter">
+          <h2>💌 Gửi Ba Yêu Quý</h2>
+
+          <p>
+            Ba yêu quý của con!
+            <br /><br />
+            Hôm nay là ngày sinh nhật của ba. Con chúc ba luôn mạnh khỏe, bình
+            an và thật nhiều niềm vui.
+            <br /><br />
+            Cảm ơn ba vì đã luôn cố gắng, yêu thương và chăm lo cho gia đình.
+            <br /><br />
+            Con mong ba luôn vui vẻ, hạnh phúc và có thật nhiều khoảnh khắc đáng
+            nhớ.
+            <br /><br />
+            Dù đôi khi con không nói ra, nhưng con luôn biết ơn ba.
+            <br /><br />
+            <b>Con yêu ba rất nhiều! ❤️</b>
+            <br /><br />
+            Chúc ba tuổi mới thật tuyệt vời!
+          </p>
+        </div>
+
+        <div class="envelope"></div>
+        <div class="flap"></div>
+        <div class="seal">❤️</div>
+      </div>
+
+      <p class="hint" id="hint">✉️ Nhấn vào phong bì để mở lá thư</p>
+
+      <button onclick="openLetter()">💝 MỞ THIỆP SINH NHẬT</button>
+
+      <div id="surprise">
+        🎂 HAPPY BIRTHDAY BA! 🎂
+        <p style="font-size: 17px; margin-top: 15px">
+          Chúc ba luôn mạnh khỏe và hạnh phúc! ❤️
+        </p>
+      </div>
+
+      <div class="footer">Made with love ❤️ From your child</div>
+    </div>
+
+    <script>
+      let opened = false;
+
+      function openLetter() {
+        if (opened) return;
+        opened = true;
+
+        document.getElementById("scene").classList.add("open");
+
+        document.getElementById("hint").innerHTML =
+          "💌 Lá thư yêu thương dành cho ba";
+
+        document.getElementById("surprise").style.display = "block";
+
+        for (let i = 0; i < 50; i++) {
+          setTimeout(createHeart, i * 70);
+        }
+      }
+
+      function createHeart() {
+        let h = document.createElement("div");
+        h.className = "balloon";
+        h.innerHTML = ["❤️", "💗", "✨", "🌸", "💕"][
+          Math.floor(Math.random() * 5)
+        ];
+
+        h.style.left = Math.random() * 100 + "vw";
+        h.style.fontSize = 18 + Math.random() * 25 + "px";
+        h.style.animationDuration = 4 + Math.random() * 4 + "s";
+
+        document.body.appendChild(h);
+
+        setTimeout(() => h.remove(), 8000);
+      }
+
+      // Sao lấp lánh
+      for (let i = 0; i < 35; i++) {
+        let s = document.createElement("div");
+        s.className = "star";
+        s.innerHTML = "✦";
+        s.style.left = Math.random() * 100 + "vw";
+        s.style.top = Math.random() * 100 + "vh";
+        s.style.animationDelay = Math.random() * 2 + "s";
+        document.body.appendChild(s);
+      }
+
+      // Bóng bay
+      setInterval(() => {
+        let b = document.createElement("div");
+        b.className = "balloon";
+        b.innerHTML = ["🎈", "🎈", "🎀", "🎉"][Math.floor(Math.random() * 4)];
+        b.style.left = Math.random() * 100 + "vw";
+        b.style.animationDuration = 8 + Math.random() * 5 + "s";
+        document.body.appendChild(b);
+        setTimeout(() => b.remove(), 14000);
+      }, 1200);
+    </script>
+  </body>
+</html>
